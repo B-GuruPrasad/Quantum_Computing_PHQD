@@ -81,12 +81,38 @@ python run_phqd.py --epochs-ae 30 --epochs-epqd 20
 
 ## EPQD Configurations
 
-| Config | Qubits | Layers | Ansatz |
+| Config | Qubits | Layers | Ansatz / Readout |
 |--------|--------|--------|--------|
-| EPQD-S | 4 | 1 | Basic (CNOT ring + Rot) |
-| EPQD-M | 4 | 2 | Basic |
-| EPQD-L | 4 | 3 | Basic |
-| EPQD-IQP | 4 | 2 | IQP (ZZ interactions) |
+| EPQD-S | 4 | 1 | Basic (CNOT ring + Rot, Z readout) |
+| EPQD-M | 4 | 2 | Basic (Z readout) |
+| EPQD-L | 4 | 3 | Basic (Z readout) |
+| EPQD-IQP | 4 | 2 | IQP (ZZ interactions, Z readout) |
+| **EPQD-6Q-V2** | **6** | **3** | **Data Re-uploading + X/Y/Z Multi-Basis + Joint StitchingCNN** |
+
+---
+
+## Measured Results (Fashion-MNIST `28×28`)
+
+### 64-Sample Reconstruction & Denoising Benchmark (`σ = 0.3`)
+| Model | Latent MSE ↓ | Image MSE ↓ | RMSE ↓ | MAE ↓ | PSNR (dB) ↑ | SSIM ↑ | Cosine Sim ↑ | Total Params |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Noisy (`σ=0.3`) | `0.090703` | `0.004220` | `0.06496` | `0.03638` | `23.75` | `0.8861` | `0.9848` | — |
+| U-Net (Classical) | `0.023822` | `0.003619` | `0.06016` | `0.03199` | `24.41` | `0.9091` | `0.9855` | `1,904,640` |
+| MLP (Classical) | `0.022450` | **`0.002466`** | **`0.04966`** | **`0.02842`** | **`26.08`** | `0.9235` | **`0.9905`** | `593,920` |
+| EPQD-L (4q V1) | `0.027462` | `0.002918` | `0.05402` | `0.03089` | `25.35` | `0.9138` | `0.9890` | **`199,208`** |
+| **EPQD-6Q-V2 (Ours)** | **`0.021487`** | `0.002524` | `0.05024` | `0.02860` | `25.98` | **`0.9284`** | `0.9903` | `235,196` |
+
+### FID Evaluation (`1,000` Samples, `outputs/summary/fid_results.json`)
+| Model | FID ↓ |
+|---|---:|
+| Conv-AE Clean | `8.96` |
+| U-Net | `51.22` |
+| MLP | `58.45` |
+| EPQD-L (V1) | `69.71` |
+| EPQD-S (V1) | `70.00` |
+| EPQD-M (V1) | `70.04` |
+| EPQD-IQP (V1) | `70.12` |
+| Noisy (`σ=0.3`) | `89.72` |
 
 ---
 
@@ -95,11 +121,13 @@ python run_phqd.py --epochs-ae 30 --epochs-epqd 20
 All outputs are saved at **300 DPI** (high quality):
 
 - `outputs/module1/reconstruction.png` – Original vs AE reconstruction
-- `outputs/module4/baseline_comparison.png` – 5-row comparison grid
-- `outputs/module5/PHQD_full_comparison.png` – **Master comparison (all models)**
+- `outputs/module3/stitching_comparison.png` – Stitching CNN comparison
+- `outputs/module4/baseline_comparison.png` – Classical MLP & U-Net comparison
+- `outputs/module5/PHQD_full_comparison.png` – Master comparison (V1 EPQD + Classical)
+- `outputs/module5/PHQD_V2_comparison.png` – **Upgraded 6-qubit EPQD-6Q-V2 vs Classical Baselines**
 - `outputs/module5/PHQD_MSE_comparison.png` – MSE bar chart
-- `outputs/module5/pqc_circuit_diagram.png` – PQC circuit diagram
-- `outputs/summary/PHQD_final_MSE.png` – Final summary MSE chart
+- `outputs/module5/pqc_circuit_diagram.png` – 4-qubit EPQD-L PQC circuit diagram
+- `outputs/module5/pqc_6qubit_v2_circuit_diagram.png` – **6-qubit EPQD-6Q-V2 PQC circuit diagram**
 
 ---
 
