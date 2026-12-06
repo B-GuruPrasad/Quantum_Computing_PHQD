@@ -127,8 +127,10 @@ All outputs are saved at **300 DPI** (high quality):
 - `outputs/module5/PHQD_full_comparison.png` – Master comparison (V1 EPQD + Classical)
 - `outputs/module5/PHQD_V2_comparison.png` – **Upgraded 6-qubit EPQD-6Q-V2 vs Classical Baselines**
 - `outputs/module5/PHQD_V2_MSE_comparison.png` – **6-qubit EPQD-6Q-V2 vs Classical Latent & Image MSE chart**
+- `outputs/module5/PHQD_V2_PSNR_SSIM_comparison.png` – **6-qubit EPQD-6Q-V2 vs Classical PSNR & SSIM chart**
 - `outputs/module5/PHQD_V2_FID_comparison.png` – **1,000-sample FID comparison chart (including EPQD-6Q-V2)**
 - `outputs/module5/epqd_recon_EPQD-6Q-V2.png` – **6-qubit EPQD-6Q-V2 3-row reconstruction grid**
+- `outputs/summary/PHQD_V2_summary.json` – **Complete V2 numerical metrics JSON for paper tables**
 - `outputs/module5/PHQD_MSE_comparison.png` – V1 MSE bar chart
 - `outputs/module5/pqc_circuit_diagram.png` – 4-qubit EPQD-L PQC circuit diagram
 - `outputs/module5/pqc_6qubit_v2_circuit_diagram.png` – **6-qubit EPQD-6Q-V2 PQC circuit diagram**

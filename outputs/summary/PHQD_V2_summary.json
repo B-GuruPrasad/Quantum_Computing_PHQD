@@ -1,0 +1,52 @@
+{
+  "eval_samples_reconstruction": 64,
+  "eval_samples_fid": 1000,
+  "models": {
+    "U-Net": {
+      "LatMSE": 0.023822,
+      "ImgMSE": 0.003619,
+      "RMSE": 0.06016,
+      "MAE": 0.03199,
+      "PSNR_dB": 24.41,
+      "SSIM": 0.9091,
+      "CosSim": 0.9855,
+      "Params": 1904640,
+      "FID_1000": 51.1749
+    },
+    "MLP": {
+      "LatMSE": 0.02245,
+      "ImgMSE": 0.002466,
+      "RMSE": 0.04966,
+      "MAE": 0.02842,
+      "PSNR_dB": 26.08,
+      "SSIM": 0.9235,
+      "CosSim": 0.9905,
+      "Params": 593920,
+      "FID_1000": 58.8264
+    },
+    "EPQD-L (4q V1)": {
+      "LatMSE": 0.027462,
+      "ImgMSE": 0.002918,
+      "RMSE": 0.05402,
+      "MAE": 0.03089,
+      "PSNR_dB": 25.35,
+      "SSIM": 0.9138,
+      "CosSim": 0.989,
+      "Params": 199208,
+      "QuantumParams": 36,
+      "FID_1000": 70.0936
+    },
+    "EPQD-6Q-V2 (6q V2)": {
+      "LatMSE": 0.021487,
+      "ImgMSE": 0.002524,
+      "RMSE": 0.05024,
+      "MAE": 0.0286,
+      "PSNR_dB": 25.98,
+      "SSIM": 0.9284,
+      "CosSim": 0.9903,
+      "Params": 235196,
+      "QuantumParams": 54,
+      "FID_1000": 61.6743
+    }
+  }
+}
