@@ -549,7 +549,7 @@ def save_mse_chart(mse_results: dict):
     ax.grid(axis="y", alpha=0.3)
     plt.xticks(rotation=15, ha="right")
     plt.tight_layout()
-    out = os.path.join(SAVE_DIR, "PHQD_MSE_comparison.png")
+    out = os.path.join(SAVE_DIR, "PHQD_4qubit_MSE_comparison.png")
     plt.savefig(out, dpi=200, bbox_inches="tight")
     plt.close(); print(f"  Saved → {out}")
 
@@ -585,7 +585,7 @@ def save_quantum_circuit_diagram(n_qubits=4, n_layers=2, weights_np=None, angles
 
         fig, ax = qml.draw_mpl(circuit, decimals=2)(angles_demo, weights_np)
         ax.set_title(f"{model_name} PQC – {n_qubits} qubits, {n_layers} layers")
-        out = os.path.join(SAVE_DIR, "pqc_circuit_diagram.png")
+        out = os.path.join(SAVE_DIR, "pqc_4qubit_circuit_diagram.png")
         fig.savefig(out, dpi=200, bbox_inches="tight")
         plt.close(fig); print(f"  Saved → {out}")
     except Exception as e:
@@ -701,7 +701,7 @@ def main():
         ax.set_ylabel("MSE"); ax.legend(); ax.grid(True)
     plt.suptitle("Module 5 – EPQD Quantum Fine-tune Curves", fontsize=12)
     plt.tight_layout()
-    plt.savefig(os.path.join(SAVE_DIR, "epqd_loss_curves.png"),
+    plt.savefig(os.path.join(SAVE_DIR, "epqd_4qubit_loss_curves.png"),
                 dpi=200, bbox_inches="tight")
     plt.close()
 
@@ -977,9 +977,9 @@ def run_v2_benchmark():
         axes[r_idx, 0].set_title(title, fontsize=9, loc="left", fontweight="bold")
     plt.suptitle("PHQD-V2 Comparison: Upgraded 6-Qubit EPQD vs Classical Baselines", fontsize=13, fontweight="bold")
     plt.tight_layout()
-    plt.savefig(os.path.join(SAVE_DIR, "PHQD_V2_comparison.png"), dpi=300, bbox_inches="tight")
+    plt.savefig(os.path.join(SAVE_DIR, "PHQD_6qubit_comparison.png"), dpi=300, bbox_inches="tight")
     plt.close()
-    print(f"  Saved → {os.path.join(SAVE_DIR, 'PHQD_V2_comparison.png')}")
+    print(f"  Saved → {os.path.join(SAVE_DIR, 'PHQD_6qubit_comparison.png')}")
 
     return rows
 

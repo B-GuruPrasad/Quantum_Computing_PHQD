@@ -125,16 +125,17 @@ All outputs are saved at **300 DPI** (high quality):
 - `outputs/module3/stitching_comparison.png` – Stitching CNN comparison
 - `outputs/module4/baseline_comparison.png` – Classical MLP & U-Net comparison
 - `outputs/module5/PHQD_full_comparison.png` – **Master comparison (All V1 + V2 6-qubit EPQD + Classical)**
-- `outputs/module5/PHQD_V2_comparison.png` – **Upgraded 6-qubit EPQD-6Q-V2 vs Classical Baselines**
-- `outputs/module5/PHQD_V2_MSE_comparison.png` – **6-qubit EPQD-6Q-V2 vs Classical Latent & Image MSE chart**
-- `outputs/module5/PHQD_V2_PSNR_SSIM_comparison.png` – **6-qubit EPQD-6Q-V2 vs Classical PSNR & SSIM chart**
-- `outputs/module5/PHQD_V2_FID_comparison.png` – **1,000-sample FID comparison chart (including EPQD-6Q-V2)**
+- `outputs/module5/PHQD_6qubit_comparison.png` – **Upgraded 6-qubit EPQD-6Q-V2 vs Classical Baselines**
+- `outputs/module5/PHQD_6qubit_MSE_comparison.png` – **6-qubit EPQD-6Q-V2 vs Classical Latent & Image MSE chart**
+- `outputs/module5/PHQD_6qubit_PSNR_SSIM_comparison.png` – **6-qubit EPQD-6Q-V2 vs Classical PSNR & SSIM chart**
+- `outputs/module5/PHQD_6qubit_FID_comparison.png` – **1,000-sample FID comparison chart (including EPQD-6Q-V2)**
 - `outputs/module5/epqd_recon_EPQD-6Q-V2.png` – **6-qubit EPQD-6Q-V2 3-row reconstruction grid**
-- `outputs/module5/epqd_6qubit_v2_loss_curves.png` – **6-qubit EPQD-6Q-V2 3-phase training loss curves**
+- `outputs/module5/epqd_6qubit_loss_curves.png` – **6-qubit EPQD-6Q-V2 3-phase training loss curves**
 - `outputs/summary/PHQD_V2_summary.json` – **Complete V2 numerical metrics JSON for paper tables**
-- `outputs/module5/PHQD_MSE_comparison.png` – V1 MSE bar chart
-- `outputs/module5/pqc_circuit_diagram.png` – 4-qubit EPQD-L PQC circuit diagram
-- `outputs/module5/pqc_6qubit_v2_circuit_diagram.png` – **6-qubit EPQD-6Q-V2 PQC circuit diagram**
+- `outputs/module5/PHQD_4qubit_MSE_comparison.png` – 4-qubit V1 MSE bar chart
+- `outputs/module5/epqd_4qubit_loss_curves.png` – 4-qubit V1 training loss curves
+- `outputs/module5/pqc_4qubit_circuit_diagram.png` – 4-qubit EPQD-L PQC circuit diagram
+- `outputs/module5/pqc_6qubit_circuit_diagram.png` – **6-qubit EPQD-6Q-V2 PQC circuit diagram**
 
 ---
 
