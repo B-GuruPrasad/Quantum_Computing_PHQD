@@ -19,7 +19,8 @@ from torchvision.models import inception_v3, Inception_V3_Weights
 from module1_autoencoder import ConvAutoencoder, get_dataloaders, LATENT_CHANNELS
 from module2_quantum_patch_encoding import extract_patches, PATCH_SIZE, STRIDE
 from module4_classical_baselines import MLPDenoiser, UNetDenoiser, NOISE_STDDEV, PATCH_DIM
-from module5_epqd import EPQDDenoiser, fold_patches_spatial, QC_CONFIGS
+from module3_stitching_cnn import StitchingCNN
+from module5_epqd import EPQDDenoiser, EPQDV2Denoiser, fold_patches_spatial, QC_CONFIGS
 
 DEVICE = torch.device("cpu")
 N_SAMPLES = 1000
@@ -110,13 +111,23 @@ def main():
         m.eval()
         epqd_models[cfg["name"]] = m
 
+    epqd_v2 = None
+    stitch_v2 = None
+    if os.path.exists("models/epqd_EPQD-6Q-V2.pth") and os.path.exists("models/stitching_cnn_v2.pth"):
+        epqd_v2 = EPQDV2Denoiser("EPQD-6Q-V2", n_qubits=6, n_layers=3, patch_dim=PATCH_DIM).to(DEVICE)
+        epqd_v2.load_state_dict(torch.load("models/epqd_EPQD-6Q-V2.pth", map_location=DEVICE))
+        epqd_v2.eval()
+        stitch_v2 = StitchingCNN().to(DEVICE)
+        stitch_v2.load_state_dict(torch.load("models/stitching_cnn_v2.pth", map_location=DEVICE))
+        stitch_v2.eval()
+
     print("Loading InceptionV3 (ImageNet weights)...")
     inc = get_inception_feature_extractor()
     feat_real = extract_inception_features(real_imgs, inc, BATCH_SIZE)
     print(f"Real features extracted: {feat_real.shape} ({time.time() - t0:.1f}s)")
 
     # Generate latents and reconstructions in batches
-    clean_imgs, noisy_imgs, mlp_imgs, unet_imgs = [], [], [], []
+    clean_imgs, noisy_imgs, mlp_imgs, unet_imgs, v2_imgs = [], [], [], [], []
     epqd_imgs = {k: [] for k in epqd_models}
 
     with torch.no_grad():
@@ -146,6 +157,12 @@ def main():
                 ez = fold_patches_spatial(ep, nh, nw, PATCH_SIZE, STRIDE, LATENT_CHANNELS)
                 epqd_imgs[cname].append(ae.decoder(ez))
 
+            # EPQD-6Q-V2 + StitchingCNN_V2
+            if epqd_v2 is not None and stitch_v2 is not None:
+                v2p = epqd_v2(p.view(B * NP, D)).view(B, NP, D)
+                v2z = stitch_v2(fold_patches_spatial(v2p, nh, nw, PATCH_SIZE, STRIDE, LATENT_CHANNELS))
+                v2_imgs.append(ae.decoder(v2z))
+
     candidates = {
         "Conv-AE Clean": torch.cat(clean_imgs, dim=0),
         "Noisy (sigma=0.3)": torch.cat(noisy_imgs, dim=0),
@@ -154,6 +171,8 @@ def main():
     }
     for cname, lst in epqd_imgs.items():
         candidates[cname] = torch.cat(lst, dim=0)
+    if v2_imgs:
+        candidates["EPQD-6Q-V2"] = torch.cat(v2_imgs, dim=0)
 
     fid_results = {}
     print("\n" + "-" * 45)
